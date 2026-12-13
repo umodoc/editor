@@ -89,7 +89,6 @@ import prettyBytes from 'pretty-bytes'
 
 import { safeNodePos, selectNodePos } from '@/utils/position'
 import {
-  fileNodeTypes,
   getFileExtname,
   getFileIcon,
   scheduleFileDelete,
@@ -181,7 +180,6 @@ onBeforeUnmount(() => {
       type: attrs.type,
       position: safeNodePos(getPos, editor.value?.state),
     },
-    nodeTypes: fileNodeTypes,
     matchSourceAttrs: urlAttrs,
   })
 })

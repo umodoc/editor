@@ -128,7 +128,6 @@ import { shortId } from '@/utils/short-id'
 import { svgBoundsNormalizer } from '@/utils/svg-normalizer'
 import {
   dataURLToFile,
-  imageNodeTypes,
   scheduleFileDelete,
   srcAttrs,
   svgToDataURL,
@@ -1332,7 +1331,6 @@ onBeforeUnmount(() => {
       type: attrs.type,
       position: getNodePos(),
     },
-    nodeTypes: imageNodeTypes,
     matchSourceAttrs: srcAttrs,
   })
 })

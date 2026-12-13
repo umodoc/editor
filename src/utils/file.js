@@ -454,7 +454,6 @@ export const scheduleFileDelete = ({
   editor,
   options,
   fileNode,
-  nodeTypes = allFileNodeTypes,
   matchSourceAttrs = fileSourceAttrs,
   deleteSourceAttrs = matchSourceAttrs,
   delay = fileDeleteDelay,
@@ -477,7 +476,7 @@ export const scheduleFileDelete = ({
 
   setTimeout(() => {
     const currentEditor = editor?.value
-    if (!currentEditor) {
+    if (!currentEditor || currentEditor !== editorInstance) {
       return
     }
     if (
@@ -488,15 +487,18 @@ export const scheduleFileDelete = ({
       return
     }
 
+    // 媒体与附件互转时，地址会在 src 和 url 之间迁移。
+    const source = getFileSource(deletedFileNode, matchSourceAttrs)
     if (
       FileNodeChecker.hasSameNodeInDocument(
         currentEditor?.state,
-        deletedFileNode,
-        nodeTypes,
-        matchSourceAttrs,
+        { id: deletedFileNode.id, src: source, url: source },
+        allFileNodeTypes,
+        fileSourceAttrs,
         {
           position: deletedFileNode.position,
           searchRange,
+          allowGlobalScan: true,
         },
       )
     ) {

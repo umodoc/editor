@@ -26,7 +26,7 @@
 import { nodeViewProps, NodeViewWrapper } from '@tiptap/vue-3'
 
 import { safeNodePos, selectNodePos } from '@/utils/position'
-import { audioNodeTypes, scheduleFileDelete, srcAttrs } from '@/utils/file'
+import { scheduleFileDelete, srcAttrs } from '@/utils/file'
 import { player } from '@/utils/player'
 
 import { updateAttributesWithoutHistory } from '../file'
@@ -98,7 +98,6 @@ onBeforeUnmount(() => {
       type: attrs.type,
       position: safeNodePos(getPos, editor.value?.state),
     },
-    nodeTypes: audioNodeTypes,
     matchSourceAttrs: srcAttrs,
   })
 })
