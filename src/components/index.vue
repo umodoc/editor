@@ -67,6 +67,7 @@ import cnConfig from 'tdesign-vue-next/esm/locale/zh_CN'
 
 import { i18n } from '@/i18n'
 import { propsOptions } from '@/options'
+import defaults from '@/options/config'
 import { contentTransform } from '@/utils/content-transform'
 import { consoleCopyright } from '@/utils/copyright'
 import {
@@ -278,12 +279,17 @@ const clearAutoSaveInterval = () => {
   }
 }
 watch(
-  () => contentUpdated,
-  (val) => {
+  [
+    () => contentUpdated,
+    () => options.value.document?.autoSave?.enabled,
+    () => options.value.document?.autoSave?.interval,
+  ],
+  ([updated, enabled, interval]) => {
     clearAutoSaveInterval()
-    const { autoSave } = options.value.document
-    if (val && autoSave?.enabled) {
-      autoSaveInterval = setInterval(saveContent, autoSave.interval)
+    if (updated && enabled) {
+      const delay =
+        interval > 0 ? interval : defaults.document.autoSave.interval
+      autoSaveInterval = setInterval(saveContent, delay)
     }
   },
 )
