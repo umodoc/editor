@@ -666,13 +666,13 @@ const setWatermark = (params) => {
   if (!isRecord(params)) {
     throw new Error('params must be an object.')
   }
-  page.value.watermark = {}
+  const watermark = {}
 
   if (isDefined(params.alpha)) {
     if (!isNumber(params.alpha)) {
       throw new Error('"params.alpha" must be a number.')
     }
-    page.value.watermark.alpha = params.alpha
+    watermark.alpha = params.alpha
   }
   if (params.text) {
     if (!isString(params.text)) {
@@ -681,7 +681,7 @@ const setWatermark = (params) => {
     if (params.text.length > 30) {
       throw new Error('"params.text" must be less than 30 characters.')
     }
-    page.value.watermark.text = params.text
+    watermark.text = params.text
   }
 
   if (params.type) {
@@ -691,25 +691,25 @@ const setWatermark = (params) => {
     if (!['compact', 'spacious'].includes(params.type)) {
       throw new Error('"params.type" must be one of "compact" or "spacious".')
     }
-    page.value.watermark.type = params.type
+    watermark.type = params.type
   }
   if (params.fontColor) {
     if (!isString(params.fontColor)) {
       throw new Error('"params.fontColor" must be a string.')
     }
-    page.value.watermark.fontColor = params.fontColor
+    watermark.fontColor = params.fontColor
   }
   if (params.fontSize) {
     if (!isNumber(params.fontSize)) {
       throw new Error('"params.fontSize" must be a number.')
     }
-    page.value.watermark.fontSize = params.fontSize
+    watermark.fontSize = params.fontSize
   }
   if (params.fontFamily || params.fontFamily === null) {
     if (params.fontFamily !== null && !isString(params.fontFamily)) {
       throw new Error('"params.fontFamily" must be a string.')
     }
-    page.value.watermark.fontFamily = params.fontFamily
+    watermark.fontFamily = params.fontFamily
   }
   if (params.fontWeight) {
     if (!isString(params.fontWeight)) {
@@ -720,8 +720,9 @@ const setWatermark = (params) => {
         '"params.fontWeight" must be one of "normal", "bold" or "bolder".',
       )
     }
-    page.value.watermark.fontWeight = params.fontWeight
+    watermark.fontWeight = params.fontWeight
   }
+  page.value.watermark = watermark
 }
 
 const setDocument = (params) => {
