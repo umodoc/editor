@@ -16,7 +16,7 @@
         :selected="selected"
         :rotatable="false"
         :boundary="false"
-        :width="Number(attrs.width)"
+        :width="Number(attrs.width ?? initialWidth)"
         :height="Number(attrs.height)"
         :min-width="300"
         :min-height="200"
@@ -33,7 +33,7 @@
           preload="metadata"
           controls
           crossorigin="anonymous"
-          @canplay="onLoad"
+          @loadedmetadata="onLoad"
         ></video>
         <div
           v-if="!attrs.uploaded && attrs.id !== null"
@@ -67,6 +67,7 @@ const containerRef = ref(null)
 let selected = $ref(false)
 const videoRef = $ref(null)
 let playerInstance
+let initialWidth = $ref(0)
 let maxWidth = $ref(0)
 let maxHeight = $ref(0)
 
@@ -116,21 +117,14 @@ onMounted(async () => {
   }
 })
 const onLoad = () => {
-  if (attrs.width === null) {
-    if (!videoRef.value) return
-    const { clientWidth = 0, clientHeight = 0 } = videoRef
-    maxWidth = containerRef.value?.$el.clientWidth
-    const ratio = clientWidth / clientHeight
-    maxHeight = containerRef.value?.$el.clientWidth / ratio
-    updateAttributes({
-      width: (200 * ratio).toFixed(2),
-    })
-    setTimeout(() => {
-      updateAttributes({
-        height: containerRef.value?.$el.clientHeight,
-      })
-    }, 200)
-  }
+  if (!videoRef?.isConnected || !containerRef.value) return
+  const { videoWidth, videoHeight } = videoRef
+  if (!videoWidth || !videoHeight) return
+  // 首次加载只计算显示尺寸，用户调整大小时再写入文档。
+  const ratio = videoWidth / videoHeight
+  maxWidth = containerRef.value.$el.clientWidth
+  maxHeight = maxWidth / ratio
+  initialWidth = (Number(attrs.height) || 200) * ratio
 }
 const onResize = ({ width, height }) => {
   if (isLockedNode) return
