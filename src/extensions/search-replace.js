@@ -164,7 +164,7 @@ export const SearchAndReplace = Extension.create({
           const { replaceTerm, results, resultIndex } =
             editor.storage.searchAndReplace
           const result = results[resultIndex]
-          if (!result) return false
+          if (!editor.isEditable || !result) return false
           if (dispatch) tr.insertText(replaceTerm, result.from, result.to)
           return true
         },
@@ -173,7 +173,7 @@ export const SearchAndReplace = Extension.create({
         ({ editor, tr, dispatch }) => {
           const { replaceTerm, results } = editor.storage.searchAndReplace
 
-          if (!results.length) return false
+          if (!editor.isEditable || !results.length) return false
           if (dispatch) {
             for (let i = results.length - 1; i >= 0; i -= 1) {
               const { from, to } = results[i]

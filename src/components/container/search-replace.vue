@@ -65,7 +65,7 @@
       </div>
       <div class="umo-button-actions">
         <t-button
-          :disabled="resultLength === 0"
+          :disabled="!canReplace"
           theme="default"
           variant="text"
           @click="replace"
@@ -73,7 +73,7 @@
         >
         </t-button>
         <t-button
-          :disabled="resultLength === 0"
+          :disabled="!canReplace"
           theme="default"
           variant="text"
           @click="replaceAll"
@@ -95,6 +95,8 @@
 import { getSelectionText } from '@/utils/selection'
 
 const editor = inject('editor')
+const options = inject('options')
+const page = inject('page')
 const searchReplace = inject('searchReplace')
 
 let autofocus = $ref(false)
@@ -104,6 +106,13 @@ const caseSensitive = $ref(false)
 
 const resultLength = computed(
   () => editor.value?.storage.searchAndReplace?.results.length || 0,
+)
+const canReplace = computed(
+  () =>
+    resultLength.value > 0 &&
+    !options.value.document?.readOnly &&
+    !page.value.preview?.enabled &&
+    editor.value?.isEditable,
 )
 
 const clear = () => {
