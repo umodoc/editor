@@ -115,7 +115,7 @@ const popperOptions = {
     },
   ],
 }
-const selectValue = $ref(null)
+let selectValue = $ref(null)
 let hours = $ref(null)
 let minutes = $ref(null)
 let seconds = $ref(null)
@@ -132,13 +132,18 @@ const options = [
 ]
 
 const countdownSelect = (value) => {
+  hours = null
   minutes = value
+  seconds = null
 }
 
 let countdownInfo = $ref('')
 let messageBox = null
-let countdownInterval = null
+let countdownTimer = null
 const resetCountdown = () => {
+  clearTimeout(countdownTimer)
+  countdownTimer = null
+  selectValue = null
   hours = null
   minutes = null
   seconds = null
@@ -148,11 +153,8 @@ const startCountdown = async () => {
   if (messageBox) {
     messageBox.close()
   }
-  if (countdownInterval !== null) {
-    clearInterval(countdownInterval)
-  }
   const totalSeconds =
-    (hours || 0) * 3600 + (minutes || 0) * 60 + (seconds || 0)
+    (hours || 0) * 3600 + (minutes || 0) * 60 + Number(seconds || 0)
 
   if (totalSeconds <= 0) {
     messageBox = await useMessage('error', {
@@ -162,19 +164,18 @@ const startCountdown = async () => {
     return
   }
 
-  let remainingTime = totalSeconds
-
-  countdownInterval = setInterval(async () => {
+  clearTimeout(countdownTimer)
+  const endTime = Date.now() + totalSeconds * 1000
+  const endAction = whenEnd
+  const tick = async () => {
+    const remaining = endTime - Date.now()
+    const remainingTime = Math.ceil(remaining / 1000)
     if (remainingTime <= 0) {
       if (messageBox) {
         messageBox.close()
       }
       resetCountdown()
-      if (countdownInterval !== null) {
-        clearInterval(countdownInterval)
-      }
-      if (whenEnd === 'showEndMessage') {
-        countdownInfo = ''
+      if (endAction === 'showEndMessage') {
         messageBox = await useMessage('error', {
           attach: container,
           content: t('preview.countdown.endCountdown'),
@@ -182,22 +183,20 @@ const startCountdown = async () => {
           closeBtn: true,
         })
       }
-      if (whenEnd === 'exitPreview') {
+      if (endAction === 'exitPreview') {
         emits('exit-preivew')
       }
       return
     }
-    remainingTime--
     countdownInfo = `${t('preview.countdown.remaining')}: ${String(Math.floor(remainingTime / 3600)).padStart(2, '0')}:${String(Math.floor((remainingTime % 3600) / 60)).padStart(2, '0')}:${String(remainingTime % 60).padStart(2, '0')}`
-  }, 1000)
+    countdownTimer = setTimeout(tick, remaining % 1000 || 1000)
+  }
 
+  tick()
   emits('close')
 }
 
 const cancelCountdown = () => {
-  if (countdownInterval) {
-    clearInterval(countdownInterval)
-  }
   resetCountdown()
   emits('close')
 }
@@ -211,9 +210,7 @@ watch(
 )
 
 onBeforeUnmount(() => {
-  if (countdownInterval !== null) {
-    clearInterval(countdownInterval)
-  }
+  clearTimeout(countdownTimer)
   if (messageBox) {
     messageBox.close()
   }
