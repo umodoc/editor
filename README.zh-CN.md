@@ -147,9 +147,9 @@ Umo Editor 的发展离不开社区的支持，以下是为 Umo Editor 贡献过
 - [vace](https://github.com/vace)：🛠️ 贡献了部分代码
 - [Mikasa33](https://github.com/Mikasa33)：🛠️ 贡献了部分代码
 - [ohmua](https://github.com/ohmua)：🛠️ 贡献了部分代码
-- [nishizbdjy](https://github.com/nishizbdjy)：🛠️ 贡献了部分代码
-- [nushagakosmiumallium-beep](https://github.com/nushagakosmiumallium-beep)：🛠️ 贡献了部分代码
-- [yuluqqvip](https://github.com/yuluqqvip)：🛠️ 贡献了部分代码
+- [nishizbdjy](https://github.com/nishizbdjy)：🛠️ 补全附件提示并修正文件超限时的提示 ([#458](https://github.com/umodoc/editor/pull/458))
+- [nushagakosmiumallium-beep](https://github.com/nushagakosmiumallium-beep)：🛠️ 优化大篇幅 Word 内容的粘贴，修复图片在导入导出时丢失的问题 ([#460](https://github.com/umodoc/editor/pull/460))
+- [yuluqqvip](https://github.com/yuluqqvip)：🛠️ 调整画布层级，修复拖动控件被遮挡的问题 ([#462](https://github.com/umodoc/editor/pull/462))
 
 我们欢迎任何形式的贡献，包括但不限于提交 Bug 报告、功能请求、代码贡献等。
 

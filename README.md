@@ -142,9 +142,9 @@ The development of Umo Editor relies on community support. Below is a list of co
 - [vace](https://github.com/vace)：🛠️ Contributed code
 - [Mikasa33](https://github.com/Mikasa33)：🛠️ Contributed code
 - [ohmua](https://github.com/ohmua)：🛠️ Contributed code
-- [nishizbdjy](https://github.com/nishizbdjy): 🛠️ Contributed code
-- [nushagakosmiumallium-beep](https://github.com/nushagakosmiumallium-beep): 🛠️ Contributed code
-- [yuluqqvip](https://github.com/yuluqqvip): 🛠️ Contributed code
+- [nishizbdjy](https://github.com/nishizbdjy): 🛠️ Completed file translations and fixed the file size warning ([#458](https://github.com/umodoc/editor/pull/458))
+- [nushagakosmiumallium-beep](https://github.com/nushagakosmiumallium-beep): 🛠️ Improved pasting large Word documents and preserved images during import and export ([#460](https://github.com/umodoc/editor/pull/460))
+- [yuluqqvip](https://github.com/yuluqqvip): 🛠️ Corrected the canvas stacking order so it no longer blocks drag handles ([#462](https://github.com/umodoc/editor/pull/462))
 
 We welcome all forms of contributions, including but not limited to submitting bug reports, feature requests, and code contributions.
 
