@@ -55,12 +55,29 @@ export default Mark.create({
             return false
           }
         },
+      deleteBookmark:
+        (bookmarkName) =>
+        ({ tr }) => {
+          if (!bookmarkName) return false
+          let found = false
+          tr.doc.descendants((node, pos) => {
+            const mark = node.marks.find(
+              (item) =>
+                item.type.name === this.name &&
+                item.attrs.bookmarkName === bookmarkName,
+            )
+            if (!mark) return
+            tr.removeMark(pos, pos + node.nodeSize, mark)
+            found = true
+          })
+          return found
+        },
       focusBookmark:
         (bookmarkName) =>
         ({ editor, tr }) => {
           if (bookmarkName) {
             const element = editor.view.dom.querySelector(
-              `bookmark[bookmarkName="${bookmarkName}"]`,
+              `bookmark[bookmarkName="${CSS.escape(bookmarkName)}"]`,
             )
             if (element) {
               element.scrollIntoView({

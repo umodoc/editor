@@ -1161,35 +1161,7 @@ const setBookmark = (bookmarkName) => {
   return editor.value?.commands.setBookmark({ bookmarkName })
 }
 const deleteBookmark = (bookmarkName) => {
-  if (!bookmarkName) {
-    return false
-  }
-  const element = editor.value?.view.dom.querySelector(
-    `bookmark[bookmarkName="${bookmarkName}"]`,
-  )
-  if (!element) {
-    return false
-  }
-  const pos = editor.value?.view.posAtDOM(element, 0)
-  const { tr } = editor.value?.view.state || {}
-  if (!tr) {
-    return false
-  }
-  const marks = editor.value?.view.state.doc.resolve(pos + 1)?.marks()
-  if (marks !== null && marks.length > 0) {
-    for (const mark of marks) {
-      if (mark.type.name === 'bookmark') {
-        editor.value?.view.dispatch(
-          tr.removeMark(pos, pos + element.outerText.length, mark),
-        )
-      }
-    }
-  } else {
-    editor.value?.view.dispatch(
-      tr.removeMark(pos, pos + element.outerText.length),
-    )
-  }
-  return true
+  return editor.value?.commands.deleteBookmark(bookmarkName) ?? false
 }
 // Content Excerpt Methods
 const getContentExcerpt = (charLimit = 100, more = ' ...') => {

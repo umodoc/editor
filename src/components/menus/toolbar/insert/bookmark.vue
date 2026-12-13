@@ -131,31 +131,9 @@ const onActiveChange = (highlightRowKeys, ctx) => {
   // 重置文档
   bookmarkText = ctx.currentRowData?.bookmarkRowName
 }
-// 这个方法本来也想封装到addCommands 中，但经过多次验证，每次都会有一个额外的事务异常
 const rowDelete = (row) => {
-  const element = editor.value?.view.dom.querySelector(
-    `bookmark[bookmarkName="${row.bookmarkRowName}"]`,
-  )
-  if (element) {
-    const pos = editor.value?.view.posAtDOM(element, 0)
-    const { tr } = editor.value?.view.state || {}
-    if (tr) {
-      const marks = editor.value?.view.state.doc.resolve(pos + 1)?.marks()
-      if (marks !== null && marks.length > 0) {
-        for (const mark of marks) {
-          if (mark.type.name === 'bookmark') {
-            editor.value?.view.dispatch(
-              tr.removeMark(pos, pos + element.outerText.length, mark),
-            )
-          }
-        }
-      } else {
-        editor.value?.view.dispatch(
-          tr.removeMark(pos, pos + element.outerText.length),
-        )
-      }
-      dialogVisible = false
-    }
+  if (editor.value?.commands.deleteBookmark(row.bookmarkRowName)) {
+    dialogVisible = false
   }
 }
 const getCurWordAllBookmark = () => {
