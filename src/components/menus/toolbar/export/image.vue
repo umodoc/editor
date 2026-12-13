@@ -13,6 +13,8 @@
 import domtoimage from 'dom-to-image-more'
 import { saveAs } from 'file-saver'
 
+import { filterImageExportNode } from '@/utils/content-transform'
+
 const { toCanvas } = domtoimage
 const container = inject('container')
 const exportFile = inject('exportFile')
@@ -34,7 +36,10 @@ const saveImage = async ({ content, value }) => {
     page.value.zoomLevel = 100
     await nextTick()
     const node = document.querySelector(`${container} .umo-page-content`)
-    const canvas = await toCanvas(node, { scale: devicePixelRatio })
+    const canvas = await toCanvas(node, {
+      scale: devicePixelRatio,
+      filter: filterImageExportNode,
+    })
     const mimeType = value === 'jpg' ? 'image/jpeg' : 'image/png'
     const blob = await new Promise((resolve) =>
       canvas.toBlob(resolve, mimeType, 1),

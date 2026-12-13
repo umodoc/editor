@@ -69,7 +69,10 @@ import cnConfig from 'tdesign-vue-next/esm/locale/zh_CN'
 import { i18n } from '@/i18n'
 import { propsOptions } from '@/options'
 import defaults from '@/options/config'
-import { contentTransform } from '@/utils/content-transform'
+import {
+  contentTransform,
+  filterImageExportNode,
+} from '@/utils/content-transform'
 import { consoleCopyright } from '@/utils/copyright'
 import {
   addHistory,
@@ -861,15 +864,17 @@ const getImage = async (format = 'blob') => {
   const { zoomLevel } = page.value
   try {
     page.value.zoomLevel = 100
+    await nextTick()
     const node = document.querySelector(`${container} .umo-page-content`)
+    const imageOptions = { filter: filterImageExportNode }
     if (format === 'blob') {
-      return await toBlob(node)
+      return await toBlob(node, imageOptions)
     }
     if (format === 'jpeg') {
-      return await toJpeg(node)
+      return await toJpeg(node, imageOptions)
     }
     if (format === 'png') {
-      return await toPng(node)
+      return await toPng(node, imageOptions)
     }
   } catch {
     throw new Error(t('export.image.error.message'))
