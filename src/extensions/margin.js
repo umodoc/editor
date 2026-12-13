@@ -140,14 +140,13 @@ export default Extension.create({
     return {
       setMargin:
         (options) =>
-        ({ editor, state, dispatch }) => {
+        ({ editor, state, dispatch, commands }) => {
           const typeNames = this.options.types.filter(
             (type) => editor.schema.nodes[type],
           )
 
-          const normalized = normalizeMargin(options)
-          if (!normalized) {
-            return editor.commands.unsetMargin()
+          if (!options || !Object.keys(options).length) {
+            return commands.unsetMargin()
           }
 
           let { tr } = state
@@ -164,7 +163,7 @@ export default Extension.create({
                   ? node.attrs.margin
                   : null
 
-              const next = normalizeMargin({ ...current, ...normalized })
+              const next = normalizeMargin({ ...current, ...options })
               if (isSameMargin(current, next)) {
                 updated = true
                 return
@@ -188,7 +187,7 @@ export default Extension.create({
                 ? target.node.attrs.margin
                 : null
 
-            const next = normalizeMargin({ ...current, ...normalized })
+            const next = normalizeMargin({ ...current, ...options })
             if (isSameMargin(current, next)) {
               return true
             }

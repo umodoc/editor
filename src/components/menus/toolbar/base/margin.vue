@@ -21,7 +21,7 @@
           :input-props="{ clearable: true }"
           :max="500"
           :min="0"
-          @change="setMargin"
+          @change="(value) => setMargin({ top: value })"
         />
         <t-input-number
           v-model="marginBottom"
@@ -33,7 +33,7 @@
           :input-props="{ clearable: true }"
           :max="500"
           :min="0"
-          @change="setMargin"
+          @change="(value) => setMargin({ bottom: value })"
         />
         <t-button variant="outline" size="small" @click="resetMargin">
           {{ t('base.margin.reset') }}
@@ -52,47 +52,18 @@ const editor = inject('editor')
 let marginTop = $ref('')
 let marginBottom = $ref('')
 
-const setMarginValue = () => {
-  if (popupVisible.value) {
-    const node = editor.value ? getSelectionNode(editor.value) : null
-    if (!node?.attrs?.margin) {
-      return
-    }
-    const { margin } = node.attrs
-    if (margin?.top) {
-      marginTop = margin.top.replace(/px/g, '')
-    }
-    if (margin?.bottom) {
-      marginBottom = margin.bottom.replace(/px/g, '')
-    }
-  } else {
-    marginTop = ''
-    marginBottom = ''
-  }
+const setMargin = (margin) => {
+  editor.value?.commands.setMargin(margin)
 }
 
-const setMargin = () => {
-  editor.value?.commands.setMargin({
-    top: marginTop && marginTop !== '' ? marginTop?.toString() : undefined,
-    bottom:
-      marginBottom && marginBottom !== ''
-        ? marginBottom?.toString()
-        : undefined,
-  })
-}
+watch(popupVisible, (visible) => {
+  if (!visible) return
+  const node = editor.value ? getSelectionNode(editor.value) : null
+  const margin = node?.attrs?.margin
+  marginTop = Number.parseFloat(margin?.top) || ''
+  marginBottom = Number.parseFloat(margin?.bottom) || ''
+})
 
-watch(
-  () => popupVisible.value,
-  (visible) => {
-    if (visible) {
-      setMarginValue()
-      if (!visible && editor.value) {
-        editor.value.commands.focus()
-      }
-    }
-  },
-  { immediate: true },
-)
 const resetMargin = () => {
   editor.value?.commands.unsetMargin()
   popupVisible.value = false
