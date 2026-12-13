@@ -185,7 +185,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('pagehide', flushSyncDocumentContent)
   document.removeEventListener('visibilitychange', flushSyncDocumentContent)
   flushSyncDocumentContent()
-  editorInstance.unmount()
+  if (!editorInstance.isDestroyed) editorInstance.destroy()
 })
 </script>
 

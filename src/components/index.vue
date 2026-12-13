@@ -1,5 +1,6 @@
 <template>
   <t-config-provider
+    v-if="!destroyed"
     :key="options.editorKey"
     :global-config="{
       ...localeConfig[locale],
@@ -225,11 +226,7 @@ onMounted(() => {
   setSkin(skin.value)
   window.addEventListener('beforeunload', handleBeforeUnload)
 })
-onBeforeUnmount(() => {
-  window.removeEventListener('beforeunload', handleBeforeUnload)
-  clearAutoSaveInterval()
-  destroy()
-})
+onBeforeUnmount(() => destroy())
 
 // Watchers
 watch(
@@ -286,7 +283,7 @@ watch(
   ],
   ([updated, enabled, interval]) => {
     clearAutoSaveInterval()
-    if (updated && enabled) {
+    if (!destroyed.value && updated && enabled) {
       const delay =
         interval > 0 ? interval : defaults.document.autoSave.interval
       autoSaveInterval = setInterval(saveContent, delay)
@@ -1041,14 +1038,22 @@ const reset = (silent) => {
 }
 
 const destroy = () => {
-  editor.value?.unmount()
+  if (destroyed.value) return
   destroyed.value = true
+  window.removeEventListener('beforeunload', handleBeforeUnload)
+  clearAutoSaveInterval()
+  editor.value?.destroy()
 }
 
 // Content Saving Methods
 const saveContent = async (showMessage = true) => {
   const targetEditor = editor.value
-  if (!targetEditor || isSaving || options.value.document?.readOnly) {
+  if (
+    !targetEditor ||
+    targetEditor.isDestroyed ||
+    isSaving ||
+    options.value.document?.readOnly
+  ) {
     return
   }
   const savedDoc = targetEditor.state.doc
