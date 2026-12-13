@@ -199,9 +199,9 @@ watch(
   { immediate: true, deep: true },
 )
 watch(
-  () => options.value.document?.readOnly,
-  (val) => {
-    editor.value?.setEditable(!val)
+  () => !options.value.document?.readOnly && !page.value.preview?.enabled,
+  (editable) => {
+    editor.value?.setEditable(editable, false)
   },
 )
 

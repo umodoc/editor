@@ -456,18 +456,6 @@ const exitPreview = () => {
   }
 }
 
-watch(
-  () => page.value.preview?.enabled,
-  (enabled) => {
-    if (enabled) {
-      page.value.preview.isEditable = editor.value.isEditable
-      editor.value.setEditable(false)
-    } else {
-      editor.value.setEditable(page.value.preview.isEditable)
-    }
-  },
-)
-
 // 演示模式倒计时
 const countdownSetting = $ref(false)
 let countdownValue = $ref('')
