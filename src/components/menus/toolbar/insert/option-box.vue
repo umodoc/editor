@@ -192,18 +192,12 @@ const confirm = () => {
   if (noEmptyData?.length === 0) {
     return
   }
-  let _checkAll = false
-
-  const optionConfig = editor.value ? getSelectionNode(editor.value) : null
-  if (optionConfig?.type?.name === 'option-box' && optionConfig?.attrs) {
-    _checkAll = optionConfig?.attrs?.checked || false
-  }
   const _optionData = {
     dataType: 'optionBox',
     target: target === 'checkbox' ? 'checkbox' : 'radio',
     items: JSON.parse(JSON.stringify(noEmptyData)),
-    checked: _checkAll,
-    checkAll: showCheckAll === true ? true : false,
+    checked: target === 'checkbox' && noEmptyData.every((item) => item.checked),
+    checkAll: showCheckAll,
   }
 
   if (props.edit) {
@@ -228,7 +222,6 @@ watch(
           items = JSON.parse(JSON.stringify(attrs?.items || []))
           target = attrs?.target || 'checkbox'
           showCheckAll = attrs?.checkAll || false
-          console.log(items)
           initCalData()
         }
       }

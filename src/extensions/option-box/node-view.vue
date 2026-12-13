@@ -26,8 +26,8 @@
     <span v-else class="umo-option-box-checkbox-container">
       <span v-if="attrs.checkAll" class="option-item">
         <t-checkbox
-          key="checkallInxex"
-          :checked="attrs.checked"
+          stop-label-trigger
+          :checked="allChecked"
           :disabled="isDisabled"
           @change="checkboxAll"
         ></t-checkbox>
@@ -40,10 +40,11 @@
         class="option-item"
       >
         <t-checkbox
+          stop-label-trigger
           :key="index"
           :checked="box.checked"
           :disabled="isDisabled"
-          @click="checkboxChange(index)"
+          @change="(checked) => checkboxChange(index, checked)"
         ></t-checkbox>
         <span>{{ box.label }}</span>
       </span>
@@ -69,61 +70,31 @@ const isDisabled = $computed(() => {
   )
 })
 
-// 处理复选框变化
-const checkboxChange = (index) => {
-  // 如果是禁用状态，则忽略此次调用
+const allChecked = $computed(
+  () => !!attrs.items?.length && attrs.items.every((item) => item.checked),
+)
+
+const checkboxChange = (index, checked) => {
   if (isDisabled) return
-
-  const newOptions = [...attrs.items]
-  newOptions[index].checked = !newOptions[index].checked
-  updateAttributes({ items: newOptions, updated: true })
-
-  // 使用 setTimeout 重置标志位
-  setTimeout(() => {
-    updateAttributes({ updated: false })
-  }, 0)
+  const items = attrs.items.map((item, i) =>
+    i === index ? { ...item, checked } : item,
+  )
+  updateAttributes({ items, checked: items.every((item) => item.checked) })
 }
 
-const checkboxAll = (check) => {
-  // 如果是禁用状态，则忽略此次调用
+const checkboxAll = (checked) => {
   if (isDisabled) return
-
-  // 更新所有选项的选中状态
-  const checked = check
-  const newOptions = attrs.items.map((option) => ({
-    ...option,
-    checked,
-  }))
-
-  // 更新属性
-  updateAttributes({
-    items: newOptions,
-    checked,
-    updated: true,
-  })
-
-  // 使用 setTimeout 重置标志位
-  setTimeout(() => {
-    updateAttributes({ updated: false })
-  }, 0)
+  const items = attrs.items.map((item) => ({ ...item, checked }))
+  updateAttributes({ items, checked })
 }
 
-// 处理单选框变化
 const radioChange = (index) => {
-  // 如果是禁用状态，则忽略此次调用
   if (isDisabled) return
-
-  // 清除其他选项的选中状态
-  const newOptions = attrs.items.map((option, i) => ({
-    ...option,
+  const items = attrs.items.map((item, i) => ({
+    ...item,
     checked: i === index,
   }))
-  updateAttributes({ items: newOptions, updated: true })
-
-  // 使用 setTimeout 重置标志位
-  setTimeout(() => {
-    updateAttributes({ updated: false })
-  }, 0)
+  updateAttributes({ items })
 }
 </script>
 
