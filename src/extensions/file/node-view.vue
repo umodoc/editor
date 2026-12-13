@@ -102,6 +102,7 @@ const attrs = $computed(() => props.node.attrs)
 const { getPos } = props
 const editor = inject('editor')
 const options = inject('options')
+const page = inject('page')
 const container = inject('container')
 const uploadFileMap = inject('uploadFileMap')
 const containerRef = ref(null)
@@ -184,10 +185,13 @@ onBeforeUnmount(() => {
   })
 })
 
-const supportPreview = $computed(() => {
-  const supportNodes = ['image', 'video', 'audio']
-  return supportNodes.includes(attrs.previewType) || previewURL !== null
-})
+const canConvert = $computed(
+  () =>
+    !options.value.document?.readOnly &&
+    !page.value?.preview?.enabled &&
+    ['image', 'video', 'audio'].includes(attrs.previewType),
+)
+const supportPreview = $computed(() => previewURL !== null || canConvert)
 const togglePreview = () => {
   const match = getPreviewInfo(attrs.name)
   const onPreview = match?.onPreview
@@ -201,6 +205,7 @@ const togglePreview = () => {
     previewModal = true
     return
   }
+  if (!canConvert || !editor.value?.isEditable) return
   editor.value.commands.insertContent({
     type: attrs.previewType,
     attrs: {
