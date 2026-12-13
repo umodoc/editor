@@ -603,6 +603,7 @@ const setPage = (params) => {
   if (!isRecord(params)) {
     throw new Error('params must be an object.')
   }
+  const changes = {}
   if (params.size) {
     if (!isString(params.size)) {
       throw new Error('"params.size" must be a string.')
@@ -615,7 +616,7 @@ const setPage = (params) => {
         `"params.size" must be one of ${options.value.dicts?.pageSizes.map((item) => l(item.label))}.`,
       )
     }
-    page.value.size = size
+    changes.size = size
   }
   if (params.orientation) {
     if (!isString(params.orientation)) {
@@ -626,14 +627,14 @@ const setPage = (params) => {
         '"params.orientation" must be one of "portrait" or "landscape".',
       )
     }
-    page.value.orientation = params.orientation
+    changes.orientation = params.orientation
   }
 
   if (params.background) {
     if (!isString(params.background)) {
       throw new Error('"params.background" must be a string.')
     }
-    page.value.background = params.background
+    changes.background = params.background
   }
 
   if (params.layout) {
@@ -642,7 +643,7 @@ const setPage = (params) => {
         `"params.layout" must be one of ${JSON.stringify(options.value.page.layouts)}.`,
       )
     }
-    page.value.layout = params.layout
+    changes.layout = params.layout
   }
 
   if (params.margin) {
@@ -656,8 +657,9 @@ const setPage = (params) => {
         copyMargin[key] = params.margin[key]
       }
     }
-    page.value.margin = copyMargin
+    changes.margin = copyMargin
   }
+  Object.assign(page.value, changes)
 }
 
 const setWatermark = (params) => {
