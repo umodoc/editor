@@ -78,16 +78,23 @@ const locales = {
 }
 
 export const player = async (container, cdnUrl) => {
+  if (!container) return
   const { locale } = useI18n()
   const plyrUrl = `${cdnUrl}/libs/plyr`
-  await loadResource(`${plyrUrl}/plyr.css`, 'css', 'plyr-style')
-  await loadResource(`${plyrUrl}/plyr.min.js`, 'script', 'plyr-script')
-  return new Plyr(container, {
-    iconUrl: `${plyrUrl}/plyr.svg`,
-    i18n: locales[locale.value],
-    settings: [],
-    tooltips: { controls: true },
-    storage: { key: 'umo-editor:player' },
-    disableContextMenu: false,
-  })
+  try {
+    await loadResource(`${plyrUrl}/plyr.css`, 'css', 'plyr-style')
+    await loadResource(`${plyrUrl}/plyr.min.js`, 'script', 'plyr-script')
+    if (!container.isConnected) return
+    return new Plyr(container, {
+      iconUrl: `${plyrUrl}/plyr.svg`,
+      i18n: locales[locale.value],
+      settings: [],
+      tooltips: { controls: true },
+      storage: { key: 'umo-editor:player' },
+      disableContextMenu: false,
+    })
+  } catch {
+    // 播放器资源不可用时，保留浏览器原生控件。
+    container.controls = true
+  }
 }

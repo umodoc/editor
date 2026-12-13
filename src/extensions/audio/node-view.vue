@@ -10,7 +10,6 @@
       class="umo-node-container umo-hover-shadow umo-select-outline umo-node-audio"
     >
       <audio
-        v-show="playerShow"
         ref="audioRef"
         :src="attrs.src"
         controls
@@ -40,8 +39,7 @@ const uploadFileMap = inject('uploadFileMap')
 
 const containerRef = ref(null)
 const audioRef = $ref(null)
-let playerInstance = $ref(null)
-let playerShow = $ref(false)
+let playerInstance
 let selected = $ref(false)
 
 const clickCapture = () => {
@@ -63,7 +61,9 @@ const nodeStyle = $computed(() => {
 
 onMounted(async () => {
   playerInstance = await player(audioRef, options.value.cdnUrl)
-  playerInstance.on('ready', () => (playerShow = true))
+})
+
+onMounted(async () => {
   if (attrs.uploaded || !attrs.id) {
     return
   }
