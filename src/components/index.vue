@@ -220,9 +220,8 @@ watch(
 
 // Lifecycle Hooks
 onMounted(() => {
-  const theme = useStorage('umo-editor:theme', options.value.theme)
   const skin = useStorage('umo-editor:skin', options.value.skin)
-  setTheme(theme.value)
+  setTheme($theme.value)
   setSkin(skin.value)
   window.addEventListener('beforeunload', handleBeforeUnload)
 })
@@ -537,24 +536,30 @@ const setOptions = (value) => {
 }
 
 // Theme Setup
+const $theme = useStorage('umo-editor:theme', options.value.theme)
+let darkScheme
+const applyTheme = (theme) => {
+  document.documentElement.setAttribute('theme-mode', theme)
+  emits('changed:theme', theme)
+}
+const syncSystemTheme = ({ matches }) => {
+  if ($theme.value === 'auto') {
+    applyTheme(matches ? 'dark' : 'light')
+  }
+}
 const setTheme = (theme) => {
   if (!isString(theme) || !['light', 'dark', 'auto'].includes(theme)) {
     throw new Error('"theme" must be one of "light", "dark" or "auto".')
   }
+  darkScheme?.removeEventListener('change', syncSystemTheme)
+  $theme.value = theme
   if (theme !== 'auto') {
-    document.querySelector('html')?.setAttribute('theme-mode', theme)
-
-    const $theme = useStorage('umo-editor:theme', options.value.theme)
-    $theme.value = theme
-    emits('changed:theme', theme)
+    applyTheme(theme)
     return
   }
-  const darkScheme = '(prefers-color-scheme: dark)'
-  const prefersDarkScheme = window.matchMedia(darkScheme).matches
-  setTheme(prefersDarkScheme ? 'dark' : 'light')
-  window.matchMedia(darkScheme).addEventListener('change', (e) => {
-    setTheme(e.matches ? 'dark' : 'light')
-  })
+  darkScheme = window.matchMedia('(prefers-color-scheme: dark)')
+  syncSystemTheme(darkScheme)
+  darkScheme.addEventListener('change', syncSystemTheme)
 }
 
 // Skin Setup
@@ -1044,6 +1049,7 @@ const destroy = () => {
   if (destroyed.value) return
   destroyed.value = true
   window.removeEventListener('beforeunload', handleBeforeUnload)
+  darkScheme?.removeEventListener('change', syncSystemTheme)
   clearAutoSaveInterval()
   editor.value?.destroy()
 }
