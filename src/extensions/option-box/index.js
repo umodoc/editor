@@ -58,14 +58,11 @@ export default Node.create({
     return {
       insertOptionBox:
         (options) =>
-        ({ chain, editor }) => {
-          const { to } = editor?.state?.selection || {}
-          return chain()
-            .insertContentAt(to - 1, {
-              type: this.name,
-              attrs: options,
-            })
-            .run()
+        ({ commands }) => {
+          return commands.insertContent({
+            type: this.name,
+            attrs: options,
+          })
         },
       updateOptionBox:
         (options) =>
