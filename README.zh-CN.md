@@ -29,8 +29,8 @@ Umo Editor Mobile 是基于 Vue3 和 Tiptap3 构建的移动端文档编辑器�
 
 如果您计划同时接入桌面端与移动端，建议优先在业务层抽象一层统一的编辑器适配层，以便复用文档模型、配置语义和保存链路，降低后续维护成本。
 
-- 官网：[https://mobile.umodoc.com](https://mobile.umodoc.com)
-- 移动端示例：[https://em.umodoc.com](https://em.umodoc.com)
+- 官网：[https://mobile.editor.umodoc.com/](https://mobile.editor.umodoc.com/)
+- 移动端示例：[https://em.editor.umodoc.com/](https://em.editor.umodoc.com/)
 - 开发文档：[https://dev.umodoc.com/cn/docs/mobile](https://dev.umodoc.com/cn/docs/mobile)
 
 ## 部分截图
@@ -182,10 +182,6 @@ Umo Editor 的发展离不开社区的支持，以下是为 Umo Editor 贡献过
 - [Umo Editor Server](https://dev.umodoc.com/cn/docs/server): 为增强 Umo Editor 功能，如多用户在线协作编辑、文档批注(评论)、文档导入导出等功能而开发的配套服务器端软件。
 - [Umo Office Viewer](https://dev.umodoc.com/cn/docs/office-viewer): Umo Office Viewer 是一款 Office 文档查看器，支持在 Web 页面中查看包括 WPS 文档在内的 40 余种主流的办公文档。
 - [Umo Office Convert](https://dev.umodoc.com/cn/docs/office-convert): 将 Office、WPS 等 40 余种办公文档转换为可在线查看的文档格式，可与 Umo Office Viewer 结合使用实现办公文档的在线预览。
-
-## 定制开发
-
-如果您需要定制化开发，请联系我们，我们可以提供付费的定制化解决方案和商业支持。详细信息请访问[定制开发](https://www.umodoc.com/customization)。
 
 ## 开源协议
 

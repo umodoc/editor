@@ -38,8 +38,8 @@ Umo Editor Mobile is a mobile document editor built with Vue3 and Tiptap3. It su
 
 If you plan to support both desktop and mobile, we recommend abstracting a unified editor adapter layer in your business application first, so you can reuse the document model, configuration semantics, and save flow while reducing long-term maintenance costs.
 
-- Website: [https://mobile.umodoc.com](https://mobile.umodoc.com)
-- Mobile Playground: Visit [https://em.umodoc.com](https://em.umodoc.com) in a mobile browser
+- Website: [https://mobile.editor.umodoc.com/](https://mobile.editor.umodoc.com/)
+- Mobile Playground: Visit [https://em.editor.umodoc.com/](https://em.editor.umodoc.com/) in a mobile browser
 - Documentation: [https://dev.umodoc.com/en/docs/mobile](https://dev.umodoc.com/en/docs/mobile)
 
 ## Screenshots
@@ -171,7 +171,7 @@ If you find Umo Editor useful, please consider supporting us in the following wa
 
 - [Umo Editor](https://dev.umodoc.com/en/docs/editor): A localized open-source document editor based on Vue3 and Tiptap3.
 - [Umo Viewer](https://dev.umodoc.com/en/docs/viewer): An open-source, lightweight document viewer for Umo Editor.
-- [Umo Editor Mobile](https://mobile.umodoc.com): A mobile document editor for enterprise business scenarios, designed for standalone integration as well as collaboration with Umo Editor and Umo Editor Next.
+- [Umo Editor Mobile](https://mobile.editor.umodoc.com/): A mobile document editor for enterprise business scenarios, designed for standalone integration as well as collaboration with Umo Editor and Umo Editor Next.
 - [Umo Editor Next](https://dev.umodoc.com/en/docs/next): The enterprise edition of Umo Editor, built for teams that need more than a rich-text editor. It extends the core editing experience with a more complete foundation for real business workflows, making it a better fit for products that need to bring document capabilities into complex enterprise scenarios.
 - [Umo Editor Server](https://dev.umodoc.com/en/docs/server): A companion server-side software developed to extend Umo Editor capabilities such as multi-user collaborative editing, document annotations, and document import/export.
 - [Umo Office Viewer](https://dev.umodoc.com/en/docs/office-viewer): An Office document viewer that supports previewing over 40 mainstream office document in web pages.
