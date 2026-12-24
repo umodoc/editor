@@ -227,6 +227,7 @@ const symbols = [
       en_US: 'Currency Symbols',
       zh_CN: '货币符号',
     },
+    // ₿ is Bitcoin, Ӿ (U+04FE) is Nano (XNO)
     items: '$€¥£¢₠₡₢₣₤¤₿Ӿ₥₦₧₨₩₪₫₭₮₯₰₱₲₳₴₵₶₷₸₹₺₻₼₽',
   },
   {
