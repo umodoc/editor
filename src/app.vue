@@ -71,7 +71,7 @@ const options = $ref({
   },
   templates,
   cdnUrl: 'https://cdn.umodoc.com',
-  shareUrl: 'https://www.umodoc.com',
+  shareUrl: 'https://umodoc.com',
   file: {
     // allowedMimeTypes: [
     //   'application/pdf',
@@ -118,7 +118,7 @@ const options = $ref({
       user.label.toLowerCase().includes(query.toLowerCase()),
     )
   },
-  // https://dev.umodoc.com/cn/docs/options/extensions#disableextensions
+  // https://dev.umodoc.com/products/cn/options/extensions#disableextensions
   disableExtensions: [],
   async onSave(content, page, document) {
     // 将文档和评论线程保存到 localStorage

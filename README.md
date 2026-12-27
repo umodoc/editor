@@ -1,5 +1,5 @@
 <p style="text-align: center; margin: 2rem 0;">
-<a href="https://www.umodoc.com/en" target="_blank"><img src="https://unpkg.com/@umoteam/editor-external@latest/static/logo.svg" alt="umodoc.com" width="280" /></a>
+<a href="https://editor.umodoc.com/en" target="_blank"><img src="https://unpkg.com/@umoteam/editor-external@latest/static/logo.svg" alt="umodoc.com" width="280" /></a>
 </p>
 
 <p style="text-align: center;">
@@ -10,7 +10,7 @@
 <a href="https://github.com/umodoc/editor/commits" target="_blank"><img src="https://img.shields.io/github/commit-activity/m/umodoc/editor" /></a>
 </p>
 
-<p style="text-align: center;">English Documentation | <a href="https://dev.umodoc.com/cn/docs/editor">[中文文档]</a></p>
+<p style="text-align: center;">English Documentation | <a href="https://dev.umodoc.com/products/cn/editor">[中文文档]</a></p>
 
 ## 中文介绍
 
@@ -28,9 +28,88 @@ Additionally, Umo Editor supports custom extensions, multi-language settings, an
 
 Umo Editor's largest feature is that its code is completely open source and controllable. It supports private deployment, allowing you to use it in an intranet environment without worrying about data security issues. At the same time, Umo Editor is based on Vue3 and Tiptap3, both of which have rich ecosystems and communities, making it easy to solve problems when needed.
 
-As an independent Vue3 plugin, Umo Editor can be easily integrated into various Vue3 projects with zero configuration. For non-Vue3 projects, you can embed Umo Editor into your project via an iframe. see [Use in Non-Vue3 Projects](https://dev.umodoc.com/en/docs/editor/getting-started#use-in-non-vue3-projects).
+As an independent Vue3 plugin, Umo Editor can be easily integrated into various Vue3 projects with zero configuration. For non-Vue3 projects, you can embed Umo Editor into your project via an iframe. see [Use in Non-Vue3 Projects](https://dev.umodoc.com/products/en/editor/getting-started#use-in-non-vue3-projects).
 
-[Website](https://www.umodoc.com/en) | [Documentation](https://dev.umodoc.com/en/docs/editor) | [Playground](https://www.umodoc.com/en/demo) | [GitHub](https://github.com/umodoc/editor) | [NPM](https://www.npmjs.com/package/@umoteam/editor)
+[Website](https://editor.umodoc.com/en) | [Documentation](https://dev.umodoc.com/products/en/editor) | [Playground](https://editor.umodoc.com/en/demo) | [GitHub](https://github.com/umodoc/editor) | [NPM](https://www.npmjs.com/package/@umoteam/editor)
+
+## Umo Office
+
+Umo Office is an embeddable office component suite built for business applications, with full support for on-premises deployment. Mount the unified entry component or import individual packages on demand to bring ten office apps (**Word, Excel, PPT, PDF, Mind, Draw, Canvas, Markdown, Pix, and Survey**) directly into your existing web pages. Documents are parsed, edited, and saved back to your backend in their native formats (such as DOCX, XLSX, PPTX, and PDF) right in the browser, while authentication, permissions, and file storage remain under your system's control. Vue 3 apps can mount the components directly, and React, Angular, or vanilla JS projects can integrate via the official embed SDK.
+
+Beyond the ten core office apps, Umo Office provides modular extensions that you can adopt as needed:
+
+- **Document Viewer ([Viewer](https://umodoc.com/products/viewer))**: A standalone read-only viewer for previewing 10+ office and project file types with outline navigation, search, password unlock, and printing.
+- **Collaboration & Document Server ([Server](https://umodoc.com/server))**: An optional self-hosted companion server for real-time multi-user collaboration, unified document and template services, batch variable filling, and legacy office format conversion.
+- **AI Agents ([AI](https://umodoc.com/ai))**: Context-aware in-editor AI sidebar and standalone chat components for drafting, rewriting with diff review, and tool execution across mainstream LLM providers.
+- **Command-Line Tool ([CLI](https://umodoc.com/cli))**: A local CLI for inspecting, reading, editing, batch-populating template variables, and converting office documents in terminals and automation pipelines.
+- **MCP Server ([MCP](https://umodoc.com/mcp))**: A standard Model Context Protocol server enabling AI clients and coding agents to read, edit, and generate office documents with structured precision.
+
+Links: [Website](https://umodoc.com) | [Online Playground](https://umodoc.com/apps) | [Documentation](https://dev.umodoc.com)
+
+<table>
+  <tbody>
+    <tr>
+      <td width="50%" align="center">
+        <img src="https://s3.umodoc.com/images/umo-office/word@2x.png" alt="Umo Word" />
+        <br />
+        <strong>Umo Word · Documents</strong>
+      </td>
+      <td width="50%" align="center">
+        <img src="https://s3.umodoc.com/images/umo-office/excel@2x.png" alt="Umo Excel" />
+        <br />
+        <strong>Umo Excel · Spreadsheets</strong>
+      </td>
+    </tr>
+    <tr>
+      <td width="50%" align="center">
+        <img src="https://s3.umodoc.com/images/umo-office/ppt@2x.png" alt="Umo PPT" />
+        <br />
+        <strong>Umo PPT · Presentations</strong>
+      </td>
+      <td width="50%" align="center">
+        <img src="https://s3.umodoc.com/images/umo-office/pdf@2x.png" alt="Umo PDF" />
+        <br />
+        <strong>Umo PDF · PDF Editor</strong>
+      </td>
+    </tr>
+    <tr>
+      <td width="50%" align="center">
+        <img src="https://s3.umodoc.com/images/umo-office/mind@2x.png" alt="Umo Mind" />
+        <br />
+        <strong>Umo Mind · Mind Maps</strong>
+      </td>
+      <td width="50%" align="center">
+        <img src="https://s3.umodoc.com/images/umo-office/draw@2x.png" alt="Umo Draw" />
+        <br />
+        <strong>Umo Draw · Diagrams</strong>
+      </td>
+    </tr>
+    <tr>
+      <td width="50%" align="center">
+        <img src="https://s3.umodoc.com/images/umo-office/canvas@2x.png" alt="Umo Canvas" />
+        <br />
+        <strong>Umo Canvas · Whiteboard</strong>
+      </td>
+      <td width="50%" align="center">
+        <img src="https://s3.umodoc.com/images/umo-office/md@2x.png" alt="Umo Markdown" />
+        <br />
+        <strong>Umo Markdown · Markdown</strong>
+      </td>
+    </tr>
+    <tr>
+      <td width="50%" align="center">
+        <img src="https://s3.umodoc.com/images/umo-office/pix@2x.png" alt="Umo Pix" />
+        <br />
+        <strong>Umo Pix · Image Editor</strong>
+      </td>
+      <td width="50%" align="center">
+        <img src="https://s3.umodoc.com/images/umo-office/survey@2x.png" alt="Umo Survey" />
+        <br />
+        <strong>Umo Survey · Forms &amp; Surveys</strong>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ## Umo Editor Mobile
 
@@ -40,7 +119,7 @@ If you plan to support both desktop and mobile, we recommend abstracting a unifi
 
 - Website: [https://mobile.editor.umodoc.com/](https://mobile.editor.umodoc.com/)
 - Mobile Playground: Visit [https://em.editor.umodoc.com/](https://em.editor.umodoc.com/) in a mobile browser
-- Documentation: [https://dev.umodoc.com/en/docs/mobile](https://dev.umodoc.com/en/docs/mobile)
+- Documentation: [https://dev.umodoc.com/products/en/mobile](https://dev.umodoc.com/products/en/mobile)
 
 ## Screenshots
 
@@ -52,7 +131,7 @@ If you plan to support both desktop and mobile, we recommend abstracting a unifi
 
 ## Online Experience
 
-Visit [Playground](https://www.umodoc.com/en/demo?pane=hide) to try Umo Editor.
+Visit [Playground](https://editor.umodoc.com/en/demo?pane=hide) to try Umo Editor.
 
 ## Example Project
 
@@ -66,7 +145,7 @@ You can also preview and run it online with StackBlitz, CodeSandbox, or Github P
 
 ## Documentation
 
-Please visit [Documentation](https://dev.umodoc.com/en/docs/editor) for detailed instructions.
+Please visit [Documentation](https://dev.umodoc.com/products/en/editor) for detailed instructions.
 
 ## Design Philosophy
 
@@ -100,7 +179,7 @@ Umo Editor aims to simplify document editing in web applications by providing Mi
 - Support for Web layout
 - Standalone document preview component [Umo Viewer](https://github.com/umodoc/viewer)
 
-For more details, see [Features](https://dev.umodoc.com/en/docs/editor/features).
+For more details, see [Features](https://dev.umodoc.com/products/en/editor/features).
 
 ## Browser Support
 
@@ -167,20 +246,19 @@ If you find Umo Editor useful, please consider supporting us in the following wa
 - ⭐ Star the [Umo Editor repository](https://github.com/umodoc/editor) to show your support.
 - 🔗 If you use Umo Editor in your project, add a link to https://github.com/umodoc/editor.
 
-## Products from Umo Team
+## Other Products
 
-- [Umo Editor](https://dev.umodoc.com/en/docs/editor): A localized open-source document editor based on Vue3 and Tiptap3.
-- [Umo Viewer](https://dev.umodoc.com/en/docs/viewer): An open-source, lightweight document viewer for Umo Editor.
+- [Umo Office](https://umodoc.com): An embeddable office suite for business systems with on-premises deployment support, covering ten office apps (Word, Excel, PPT, PDF, Mind, Draw, Canvas, Markdown, Pix, and Survey) and a multi-format document viewer, with optional real-time collaboration, format conversion, and AI capabilities.
+- [Umo Editor](https://dev.umodoc.com/products/en/editor): A localized open-source document editor based on Vue3 and Tiptap3.
+- [Umo Viewer](https://dev.umodoc.com/products/en/viewer): An open-source, lightweight document viewer for Umo Editor.
 - [Umo Editor Mobile](https://mobile.editor.umodoc.com/): A mobile document editor for enterprise business scenarios, designed for standalone integration as well as collaboration with Umo Editor and Umo Editor Next.
-- [Umo Editor Next](https://dev.umodoc.com/en/docs/next): The enterprise edition of Umo Editor, built for teams that need more than a rich-text editor. It extends the core editing experience with a more complete foundation for real business workflows, making it a better fit for products that need to bring document capabilities into complex enterprise scenarios.
-- [Umo Editor Server](https://dev.umodoc.com/en/docs/server): A companion server-side software developed to extend Umo Editor capabilities such as multi-user collaborative editing, document annotations, and document import/export.
-- [Umo Office Viewer](https://dev.umodoc.com/en/docs/office-viewer): An Office document viewer that supports previewing over 40 mainstream office document in web pages.
-- [Umo Office Convert](https://dev.umodoc.com/en/docs/office-convert): Converts over 40 office formats into web-viewable formats, ready to pair with Umo Office Viewer for seamless online document preview.
+- [Umo Editor Next](https://dev.umodoc.com/products/en/next): The enterprise edition of Umo Editor, built for teams that need more than a rich-text editor. It extends the core editing experience with a more complete foundation for real business workflows, making it a better fit for products that need to bring document capabilities into complex enterprise scenarios.
+- [Umo Editor Server](https://dev.umodoc.com/products/en/server): A companion server-side software developed to extend Umo Editor capabilities such as multi-user collaborative editing, document annotations, and document import/export.
 
 ## Open Source License
 
 Umo Editor is licensed under the [MIT License](https://github.com/umodoc/editor/raw/main/LICENSE). You are free to use, modify, and distribute this software, but this does **not** mean you are allowed to remove the copyright information at will. Please retain the Umo Editor copyright notice and the link displayed in the interface. Removal of these will be considered an infringement. We encourage you to support open-source projects.
 
-If you do not wish to retain the copyright information, please contact us or consider purchasing the commercial version: [Umo Editor Next](https://dev.umodoc.com/en/docs/next).
+If you do not wish to retain the copyright information, please contact us or consider purchasing the commercial version: [Umo Editor Next](https://dev.umodoc.com/products/en/next).
 
 This documentation is published under the [CC BY-NC-SA 4.0 DEED License](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en).

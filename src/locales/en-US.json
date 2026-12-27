@@ -729,12 +729,12 @@
   },
   "about": {
     "title": "About Umo Editor",
-    "poweredBy": "Powered by <a href=\"https://www.umodoc.com/en\" target=\"_blank\">Umodoc</a>",
+    "poweredBy": "Powered by <a href=\"https://editor.umodoc.com/en\" target=\"_blank\">Umodoc</a>",
     "version": "Version",
     "openSource": "open-source edition",
     "documentation": "Documentation",
     "thanks": "Thanks to all contributors",
-    "next": "Learn more about the more powerful <a href=\"https://www.umodoc.com/business\" target=\"_blank\">Umo Editor Next</a>"
+    "next": "Learn more about the more powerful <a href=\"https://umodoc.com/business\" target=\"_blank\">Umo Editor Next</a>"
   },
   "layout": {
     "web": "Web View",

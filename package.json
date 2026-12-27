@@ -20,7 +20,7 @@
     "word editor",
     "wysiwyg editor"
   ],
-  "homepage": "https://www.umodoc.com",
+  "homepage": "https://umodoc.com",
   "bugs": {
     "url": "https://github.com/umodoc/editor/issues",
     "email": "contact@umodoc.com"
@@ -29,7 +29,7 @@
   "author": {
     "name": "umodoc",
     "email": "contact@umodoc.com",
-    "url": "https://www.umodoc.com"
+    "url": "https://umodoc.com"
   },
   "repository": {
     "type": "git",
