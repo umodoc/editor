@@ -4,6 +4,7 @@ import AutoImport from 'unplugin-auto-import/vite'
 import { TDesignResolver } from 'unplugin-vue-components/resolvers'
 import Components from 'unplugin-vue-components/vite'
 import VueMacros from 'unplugin-vue-macros/vite'
+import vibegarden from 'vibegarden/vite'
 import { defineConfig } from 'vite'
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 
@@ -95,7 +96,7 @@ const cssConfig = {
 
 export default defineConfig({
   base: '/umo-editor',
-  plugins: [ReactivityTransform(), ...Object.values(vuePlugins)],
+  plugins: [ReactivityTransform(), ...Object.values(vuePlugins), vibegarden()],
   css: cssConfig,
   build: buildConfig,
   esbuild: {
